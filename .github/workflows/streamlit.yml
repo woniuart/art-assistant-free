@@ -1,0 +1,19 @@
+name: Deploy to Streamlit Cloud
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Deploy to Streamlit Cloud
+        uses: mstoiber/streamlit-deploy@v2.0.0
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          app-directory: .
+          width: wide
